@@ -1,0 +1,27 @@
+{
+  "name": "Zyntos",
+  "description": "Navy, azul-petróleo e claro, as cores da marca Zyntos",
+  "author": "Zyntos",
+  "license": "MIT",
+  "supportedModes": ["light", "dark"],
+  "shikiTheme": {
+    "light": "github-light",
+    "dark": "github-dark"
+  },
+  "background": "#fbfcfd",
+  "navigator": "#eef2f6",
+  "foreground": "#07101f",
+  "accent": "#0294b4",
+  "info": "#d9921c",
+  "success": "#1f9d61",
+  "destructive": "#e5484d",
+  "dark": {
+    "background": "#07101f",
+    "navigator": "#040a16",
+    "foreground": "#e9eef3",
+    "accent": "#0294b4",
+    "info": "#f0b450",
+    "success": "#3fb97a",
+    "destructive": "#e5484d"
+  }
+}

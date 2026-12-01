@@ -1,0 +1,42 @@
+# Zynt.OS — gera o instalador do Windows a partir do código público.
+# Roda em tags v*. A assinatura pelo SignPath Foundation entra quando o projeto
+# for aprovado (preencher os segredos SIGNPATH_* e trocar ZYNTOS_ASSINATURA).
+name: Zynt.OS Windows
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    env:
+      ZYNTOS_ASSINATURA: nenhuma
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.9
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Gerar o instalador
+        shell: pwsh
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File apps/electron/scripts/build-win.ps1
+      - name: Guardar o instalador (sem assinatura)
+        id: artefato
+        uses: actions/upload-artifact@v4
+        with:
+          name: zynt-os-windows
+          path: apps/electron/release/*.exe
+      # Depois da aprovação no SignPath Foundation (ver docs/zyntos/assinatura-windows.md):
+      # - uses: signpath/github-action-submit-signing-request@v1
+      #   with:
+      #     api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+      #     organization-id: ${{ secrets.SIGNPATH_ORGANIZATION_ID }}
+      #     project-slug: zynt-os
+      #     signing-policy-slug: release-signing
+      #     github-artifact-id: ${{ steps.artefato.outputs.artifact-id }}
+      #     wait-for-completion: true
+      #     output-artifact-directory: apps/electron/release/assinado
