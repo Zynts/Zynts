@@ -60,8 +60,8 @@ function setup() {
     models: ['pi/gpt-5.4-mini', 'pi/gpt-5.4', 'pi/gpt-5.5'],
     createdAt: 0,
   }))
-  spies.push(spyOn(config, 'resolveTitleLanguageName').mockReturnValue('English'))
-  spies.push(spyOn(config, 'getPersistedUiLanguage').mockReturnValue('en'))
+  spies.push(spyOn(config, 'resolveTitleLanguageName').mockReturnValue('Português (Brasil)'))
+  spies.push(spyOn(config, 'getPersistedUiLanguage').mockReturnValue('pt-BR'))
   const sendEvent = spyOn(manager as any, 'sendEvent').mockImplementation(() => {})
   spies.push(sendEvent)
   spies.push(spyOn(manager as any, 'persistSession').mockImplementation(() => {}))
@@ -81,7 +81,7 @@ describe('temporary title agents', () => {
     expect(backend.resolveModelForProvider(
       'pi', createAgent.mock.calls[0]![1].model, config.getLlmConnection('chatgpt-plus-test'),
     )).toBe('pi/gpt-5.4')
-    expect(agent.regenerateTitle).toHaveBeenCalledWith(['Fix ChatGPT title regeneration'], '', { language: 'English' })
+    expect(agent.regenerateTitle).toHaveBeenCalledWith(['Fix ChatGPT title regeneration'], '', { language: 'Português (Brasil)' })
     expect(agent.destroy).toHaveBeenCalledTimes(1)
     expect(managed.name).toBe('ChatGPT Title Fix')
     expect(managed.isAsyncOperationOngoing).toBe(false)
@@ -92,7 +92,7 @@ describe('temporary title agents', () => {
     const { manager, managed, agent, createAgent } = setup()
     await (manager as any).generateTitle(managed, 'Fix ChatGPT title regeneration')
     expect(createAgent.mock.calls[0]![1]).toMatchObject({ model: 'pi/gpt-5.4', miniModel: 'pi/gpt-5.4-mini' })
-    expect(agent.generateTitle).toHaveBeenCalledWith('Fix ChatGPT title regeneration', { language: 'English' })
+    expect(agent.generateTitle).toHaveBeenCalledWith('Fix ChatGPT title regeneration', { language: 'Português (Brasil)' })
     expect(agent.destroy).toHaveBeenCalledTimes(1)
     expect(managed.name).toBe('ChatGPT Title Fix')
   })
